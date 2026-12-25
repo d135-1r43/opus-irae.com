@@ -48,6 +48,7 @@
            alt="Opus Iræ">
       <p class="oi-rise flex justify-center py-2 p-10 font-krete text-md text-center"
          style="--oi-delay: 300ms">
+        <!-- eslint-disable-next-line svelte/no-at-html-tags -- our own CMS content -->
         {@html format(data.band.data.info_text)}
       </p>
       <div class="flex justify-center py-2 mt-10 mb-10">
@@ -57,9 +58,9 @@
 
     <!-- The gallery develops column by column, like plates coming up in a bath. -->
     <div class="grid grid-cols-2 md:grid-cols-4 gap-4 p-10 border-none">
-      {#each galleryRows as _, rowIndex}
+      {#each galleryRows, rowIndex (rowIndex)}
         <div class="grid gap-4">
-          {#each galleryCols as _, colIndex}
+          {#each galleryCols, colIndex (colIndex)}
             <div class="photo overflow-hidden rounded-lg"
                  use:reveal={{ delay: (rowIndex * 60) + (colIndex * 110) }}>
               <img class="photo__img h-auto w-auto rounded-lg object-cover"

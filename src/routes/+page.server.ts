@@ -1,21 +1,20 @@
-// @ts-ignore
-import type { PageLoad } from './$types';
+import type { PageServerLoad } from './$types';
+import type { Band, BandLink, DirectusFile, DirectusResponse } from '#lib/directus.ts';
 
-// @ts-ignore
-export const load: PageLoad = async ({ fetch: fetch }) => {
+export const load: PageServerLoad = async ({ fetch: fetch }) => {
 	const bandJsonResponse: Response = await fetch(
 		`https://directus.herhoffer.net/items/band/1?fields=*,links.*`
 	);
-	const bandJson: any = await bandJsonResponse.json();
+	const bandJson: DirectusResponse<Band> = await bandJsonResponse.json();
 	const heroImageUuid: string = bandJson.data.hero_image;
 
 	const heroImageFileResponse: Response = await fetch(
 		`https://directus.herhoffer.net/files/` + heroImageUuid
 	);
-	const fileJson: any = await heroImageFileResponse.json();
+	const fileJson: DirectusResponse<DirectusFile> = await heroImageFileResponse.json();
 
-	const socials: Map<any, any> = new Map();
-	bandJson.data.links.forEach((link: any) => {
+	const socials: Map<string, BandLink> = new Map();
+	bandJson.data.links.forEach((link) => {
 		socials.set(link.media, link);
 	});
 

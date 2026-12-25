@@ -1,11 +1,10 @@
-// @ts-ignore
-import type { PageLoad } from './$types';
+import type { PageServerLoad } from './$types';
+import type { DirectusResponse, Release } from '#lib/directus.ts';
 
-// @ts-ignore
-export const load: PageLoad = async ({ fetch }) => {
+export const load: PageServerLoad = async ({ fetch }) => {
 	const res: Response = await fetch(
 		`https://directus.herhoffer.net/items/release/?sort=-release_date&filter[status][_eq]=published&filter[band][_eq]=1`
 	);
-	const releases = await res.json();
+	const releases: DirectusResponse<Release[]> = await res.json();
 	return { releases: releases };
 };

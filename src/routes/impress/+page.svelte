@@ -29,10 +29,12 @@
       <h1 class="oi-rise px-10 pt-10 pb-6 text-3xl font-krete font-bold tracking-wide">Impressum</h1>
       <div class="oi-rise impress-content px-10 pb-12 font-krete font-normal text-md leading-relaxed"
            style="--oi-delay: 150ms">
+        <!-- eslint-disable-next-line svelte/no-at-html-tags -- our own CMS content -->
         {@html data.texts.data.impress}
       </div>
       <h1 class="oi-rise px-10 pt-12 pb-6 text-3xl font-krete font-bold tracking-wide">Datenschutz&shy;erkl&auml;rung</h1>
       <div class="impress-content px-10 pb-12 font-krete font-normal text-md leading-relaxed">
+        <!-- eslint-disable-next-line svelte/no-at-html-tags -- our own CMS content -->
         {@html data.texts.data.datenschutz}
       </div>
       <div class="flex justify-center py-2 mb-10">

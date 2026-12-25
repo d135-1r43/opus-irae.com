@@ -62,7 +62,7 @@
           </div>
         {/if}
 
-        {#each data.futureEvents as event, i }
+        {#each data.futureEvents as event, i (event.id)}
           <div class="event flex flex-col md:flex-row justify-between px-4 py-2 pb-10"
                use:reveal={{ delay: stagger(i) }}>
             <p class="event__date text-lg text-white md:min-w-[120px] md:max-w-[120px]">{ formatDate(event.date) }</p>
@@ -96,7 +96,7 @@
         <div class="flex justify-center py-2">
           <Heptagram delay={500} />
         </div>
-        {#each data.pastEvents as event, i }
+        {#each data.pastEvents as event, i (event.id)}
           <div class="event event--past flex flex-col md:flex-row justify-between px-4 py-4"
                use:reveal={{ delay: stagger(i) }}>
             <p class="event__date text-lg text-white md:min-w-[120px] md:max-w-[120px]">{ formatDate(event.date) }</p>

@@ -1,6 +1,6 @@
 export class FormatUtils {
 	static formatShortDate(datestring: string): string {
-		let date: Date = new Date(datestring);
+		const date: Date = new Date(datestring);
 
 		const duration: number = +new Date() - +date;
 		const aYear: number = 1000 * 60 * 60 * 24 * 365;
@@ -18,7 +18,7 @@ export class FormatUtils {
 	}
 
 	static formatFullDate(datestring: string): string {
-		let date: Date = new Date(datestring);
+		const date: Date = new Date(datestring);
 		const duration: number = +new Date() - +date;
 		const prefix: string = duration < 0 ? 'Planned Release: ' : '';
 		return (

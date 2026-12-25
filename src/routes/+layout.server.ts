@@ -1,15 +1,14 @@
-// @ts-expect-error Provided by Svelte
-import type { PageLoad } from './$types';
+import type { LayoutServerLoad } from './$types';
+import type { Band, DirectusResponse } from '#lib/directus.ts';
 
-// @ts-ignore
-export const load: PageLoad = async ({ fetch: fetch }) => {
+export const load: LayoutServerLoad = async ({ fetch: fetch }) => {
 
 	const jsonResponse: Response = await fetch(
 		`https://directus.herhoffer.net/items/band/1`
 	);
 
-	const bandJson: unknown = await jsonResponse.json();
+	const bandJson: DirectusResponse<Band> = await jsonResponse.json();
 
-	// @ts-expect-error Provided by Svelte
 	return { band: bandJson.data };
+
 };

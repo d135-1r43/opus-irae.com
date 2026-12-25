@@ -36,7 +36,7 @@
     <Title />
 
     <div class="flex flex-col px-5 grow">
-      {#each data.releases.data as { title, type, release_date, label, cover, bandcamp_url, spotify_url, apple_url, slug }}
+      {#each data.releases.data as { id, title, type, release_date, label, cover, bandcamp_url, spotify_url, apple_url, slug } (id)}
         <!-- Each release rises out of the dark as it comes into view. -->
         <div class="space-y-xl px-0 py-5 md:p-10" use:reveal>
           <a class="release group block space-y-3" href="{'music/' + slug}">

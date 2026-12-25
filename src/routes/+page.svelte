@@ -17,6 +17,11 @@
 
   let { data }: Props = $props();
 
+  let bandcamp = $derived(data.socials.get('bandcamp'));
+  let spotify = $derived(data.socials.get('spotify'));
+  let apple = $derived(data.socials.get('apple_music'));
+  let instagram = $derived(data.socials.get('instagram'));
+
   function getImageUrl(uuid: string): string {
     return "https://directus.herhoffer.net/assets/" + uuid;
   }
@@ -63,10 +68,10 @@
         <NavItem text="Contact" href="/contact" delay={700} />
       </nav>
       <div class="oi-rise flex py-5 pl-7" style="--oi-delay: 820ms">
-        <Bandcamp href={data.socials.get('bandcamp').url} />
-        <Spotify href={data.socials.get('spotify').url} />
-        <Apple href={data.socials.get('apple_music').url} />
-        <Instagram href={data.socials.get('instagram').url} />
+        {#if bandcamp}<Bandcamp href={bandcamp.url} />{/if}
+        {#if spotify}<Spotify href={spotify.url} />{/if}
+        {#if apple}<Apple href={apple.url} />{/if}
+        {#if instagram}<Instagram href={instagram.url} />{/if}
       </div>
       <Footer />
     </aside>
