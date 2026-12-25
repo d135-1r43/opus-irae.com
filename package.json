@@ -34,7 +34,6 @@
     "@typescript-eslint/eslint-plugin": "~8.76.0",
     "@typescript-eslint/parser": "~8.76.0",
     "@vitest/ui": "^5.1.2",
-    "c8": "^12.0.0",
     "eslint": "~10.17.0",
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-svelte": "^3.24.1",
