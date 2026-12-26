@@ -12,7 +12,10 @@ FROM base AS build
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
 RUN pnpm run build
 
-FROM base
+# Slim keeps openssh, git, curl and build tools out of the shipped image.
+FROM node:26-slim
+WORKDIR /app
+COPY --from=build /app/package.json /app/package.json
 COPY --from=prod-deps /app/node_modules /app/node_modules
 COPY --from=build /app/build /app/build
 EXPOSE 3000
