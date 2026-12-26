@@ -12,10 +12,10 @@ FROM base AS build
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
 RUN pnpm run build
 
-# Slim keeps openssh, git, curl and build tools out of the shipped image.
-FROM node:26-slim
-WORKDIR /app
-COPY --from=build /app/package.json /app/package.json
+FROM base
+# Drop openssh: CVE-2026-123158 and CVE-2020-15778 have no fixed Debian version.
+# Not using node:26-slim: it has no curl or wget, and the site went down with it on Coolify.
+RUN apt-get purge -y openssh-client && ! command -v ssh
 COPY --from=prod-deps /app/node_modules /app/node_modules
 COPY --from=build /app/build /app/build
 EXPOSE 3000
